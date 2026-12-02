@@ -1,0 +1,41 @@
+# Laravel & Dependencies
+/vendor/
+/node_modules/
+/public/build/
+/public/hot
+/public/storage
+/storage/*.key
+/storage/app/*
+!/storage/app/.gitignore
+!/storage/app/public/
+/storage/app/public/*
+!/storage/app/public/.gitignore
+/storage/framework/cache/*
+/storage/framework/sessions/*
+/storage/framework/views/*
+/storage/logs/*
+.phpunit.result.cache
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Databases, Keys & Backups
+*.sqlite
+*.sqlite3
+*.db
+*.sql
+*.sql.gz
+*.pem
+*.key
+*.p12
+*.crt
+*.bak
+*.tar.gz
+*.zip
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db
