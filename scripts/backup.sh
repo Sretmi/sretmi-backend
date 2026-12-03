@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-BACKUP_BUCKET="${BACKUP_BUCKET:-sretmi-backup-prod}"
+BACKUP_BUCKET="${BACKUP_BUCKET:-sretmi-backups-prod}"
 AWS_REGION="${AWS_REGION:-eu-north-1}"
 DB_PATH="/srv/sretmi/data/database.sqlite"
 MEDIA_PATH="/srv/sretmi/storage/app/public"
