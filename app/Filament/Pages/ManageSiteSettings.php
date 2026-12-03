@@ -58,7 +58,8 @@ class ManageSiteSettings extends SettingsPage
                             ->url()
                             ->maxLength(255),
                         TagsInput::make('skills')
-                            ->placeholder('Add skill (e.g. Laravel, React, AWS)')
+                            ->placeholder('Category: Item 1, Item 2 (press Enter to add)')
+                            ->splitKeys([])
                             ->columnSpanFull(),
                         FileUpload::make('og_image_path')
                             ->label('Default OpenGraph Image')
