@@ -17,7 +17,7 @@ COPY composer.json composer.lock ./
 RUN composer install --no-dev --no-scripts --no-autoloader --no-interaction --prefer-dist
 
 COPY . /app
-COPY docker/Caddyfile /etc/caddy/Caddyfile
+COPY docker/Caddyfile /etc/frankenphp/Caddyfile
 
 RUN composer dump-autoload --optimize --classmap-authoritative \
     && rm -rf public/storage \
