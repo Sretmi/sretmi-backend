@@ -1,58 +1,57 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# SRETMI — Portfolio API & Admin (`api.sretmi.com`)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Backend API, Filament v5 admin panel, Hybrid CV & Gemini ATS Studio, and privacy-first analytics service powered by **Laravel 13**, **PHP 8.5**, **FrankenPHP**, and **SQLite**.
 
-## About Laravel
+- **Frontend Repo:** [Sretmi/sretmi-frontend](https://github.com/Sretmi/sretmi-frontend)
+- **Live Site:** [https://sretmi.com](https://sretmi.com)
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Key Features
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- **Filament v5 Admin Panel:** Manage bilingual (`EN` / `TR`) projects, work/education experience, site settings, and contact inbox.
+- **Hybrid CV & Gemini ATS Studio (Admin-Only):**
+  - Mode 1: Upload and publish the general portfolio PDF CV.
+  - Mode 2: Prefill job-tailored drafts from the active PDF via Gemini API and download tailored ATS-friendly PDFs (`dompdf`) without modifying the public site CV.
+  - Automatic Gemini fallback chain (`gemini-3.8-flash` -> `gemini-3.7-flash` -> `gemini-3.6-flash` -> `gemini-3.5-flash-lite`) for resilient ATS scoring.
+- **Privacy-First Analytics:** Cookie-free visit and CV download tracking with daily salted SHA-256 visitor hashing, bot filtering, and 24-hour hourly Filament dashboard charts.
+- **Hardened Contact Endpoint:** Rate limiting, server-side Cloudflare Turnstile verification, SQLite persistence, and Discord Webhook notifications.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Architecture & Security
 
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+```mermaid
+flowchart LR
+    Client["sretmi.com / Admin Browser"] -->|HTTPS| Tunnel["Cloudflare Tunnel (api.sretmi.com)"]
+    Tunnel -->|"Outbound Only"| EC2["AWS EC2 t4g.small (ARM64, Ubuntu 26.04, 0 Inbound Ports)"]
+    subgraph EC2["EC2 Host (Zero SSH, AWS SSM Managed)"]
+        CFD["cloudflared Container"] -->|"http://app:8000"| APP["FrankenPHP Container (PHP 8.5 + Laravel 13)"]
+        APP --> DATA["EBS Persistent /srv/sretmi/data/database.sqlite"]
+        APP --> MEDIA["EBS Persistent /srv/sretmi/storage/app/public"]
+        TIMER["systemd Daily Backup Timer"] -->|"sqlite3 .backup + tar.gz"| S3["Private S3 Backup Bucket (30d Lifecycle)"]
+    end
+    GHA["GitHub Actions (OIDC)"] -->|"AWS SSM SendCommand + /up Health Check + Auto Rollback"| EC2
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+## REST API Endpoints
 
-## Contributing
+| Method | Endpoint | Description |
+| :--- | :--- | :--- |
+| `GET` | `/up` | Health check endpoint |
+| `GET` | `/api/site?lang=en\|tr` | Localized site profile, skills, experiences, and featured projects |
+| `GET` | `/api/projects?lang=en\|tr` | Published projects list |
+| `GET` | `/api/projects/{slug}?lang=en\|tr` | Full project detail (`Markdown` content) |
+| `POST` | `/api/contact` | Rate-limited, Turnstile-verified contact submission |
+| `POST` | `/api/events` | Privacy-first page view and CV download event beacon |
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Local Development
 
-## Code of Conduct
+```bash
+cp .env.example .env
+docker compose up -d --build
+docker compose exec app php artisan migrate
+docker compose exec app php artisan make:filament-user
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Production Operations
 
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+- **Zero Inbound Ports:** EC2 Security Group has `0` inbound rules; SSH (22) is closed.
+- **Keyless OIDC CI/CD:** Pushes to `main` assume a scoped IAM role via GitHub OIDC and deploy via AWS SSM with commit-SHA tagged Docker images, `/up` health checks, and automatic rollback to the previous working image on failure.
+- **Automated Backups:** Daily `systemd` timer runs `scripts/backup.sh` (`sqlite3 .backup` + `PRAGMA integrity_check` + `storage/app/public` archive) to a private S3 bucket with 30-day lifecycle expiration.
