@@ -46,6 +46,7 @@ return [
 
     'discord' => [
         'webhook_url' => env('DISCORD_WEBHOOK_URL'),
+        'mention_user_id' => env('DISCORD_MENTION_USER_ID'),
     ],
 
 ];

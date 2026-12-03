@@ -25,7 +25,7 @@ class ContactMessageReceived extends Notification
      */
     public function toDiscord(object $notifiable): array
     {
-        return [
+        $payload = [
             'embeds' => [
                 [
                     'title' => 'New Contact Message — sretmi.com',
@@ -51,5 +51,17 @@ class ContactMessageReceived extends Notification
                 ],
             ],
         ];
+
+        $mentionUserId = trim((string) config('services.discord.mention_user_id'));
+
+        if ($mentionUserId !== '' && ctype_digit($mentionUserId)) {
+            $payload['content'] = "<@{$mentionUserId}>";
+            $payload['allowed_mentions'] = [
+                'parse' => [],
+                'users' => [$mentionUserId],
+            ];
+        }
+
+        return $payload;
     }
 }
