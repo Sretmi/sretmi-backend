@@ -1,0 +1,33 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile.prod
+    image: sretmi-backend:${RELEASE_SHA:-prod}
+    restart: unless-stopped
+    env_file:
+      - /srv/sretmi/.env
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - /srv/sretmi/data:/srv/sretmi/data
+      - /srv/sretmi/storage/app/public:/app/storage/app/public
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  cloudflared:
+    image: cloudflare/cloudflared:2026.11.2
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    env_file:
+      - /srv/sretmi/.env.cloudflared
+    depends_on:
+      - app
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

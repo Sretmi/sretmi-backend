@@ -1,0 +1,17 @@
+{
+    auto_https off
+    admin off
+}
+
+:8000 {
+    root * /app/public
+    encode zstd br gzip
+
+    @media path /storage/projects/* /storage/seo/*
+    header @media Cache-Control "public, max-age=2592000, immutable"
+
+    @cv path /storage/cv/*
+    header @cv Cache-Control "public, max-age=3600"
+
+    php_server
+}

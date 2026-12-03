@@ -1,0 +1,31 @@
+# syntax=docker/dockerfile:1
+FROM dunglas/frankenphp:1-php8.5-trixie
+
+WORKDIR /app
+
+RUN install-php-extensions \
+    @composer \
+    pdo_sqlite \
+    intl \
+    zip \
+    gd \
+    bcmath \
+    exif \
+    opcache
+
+COPY composer.json composer.lock ./
+RUN composer install --no-dev --no-scripts --no-autoloader --no-interaction --prefer-dist
+
+COPY . /app
+COPY docker/Caddyfile /etc/caddy/Caddyfile
+
+RUN composer dump-autoload --optimize --classmap-authoritative \
+    && rm -rf public/storage \
+    && php artisan storage:link \
+    && mkdir -p storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs bootstrap/cache \
+    && chmod -R 775 storage bootstrap/cache
+
+EXPOSE 8000
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
+    CMD curl -fsS http://127.0.0.1:8000/up || exit 1
