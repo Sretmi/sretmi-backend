@@ -65,10 +65,10 @@ class PortfolioContentSeeder extends Seeder
             [
                 'type' => 'work',
                 'organization' => 'Macellan',
-                'start_date' => '2026-06-01',
             ],
             [
                 'location' => 'İstanbul',
+                'start_date' => '2026-06-01',
                 'end_date' => '2026-09-01',
                 'sort_order' => 1,
                 'is_published' => true,
@@ -87,10 +87,10 @@ class PortfolioContentSeeder extends Seeder
             [
                 'type' => 'work',
                 'organization' => 'Migros A.Ş. & Şok Marketler',
-                'start_date' => '2023-01-01',
             ],
             [
                 'location' => 'İstanbul & Eskişehir',
+                'start_date' => '2023-01-01',
                 'end_date' => '2024-12-01',
                 'sort_order' => 2,
                 'is_published' => true,
@@ -109,10 +109,10 @@ class PortfolioContentSeeder extends Seeder
             [
                 'type' => 'education',
                 'organization' => 'İstanbul Sağlık ve Teknoloji Üniversitesi (İSTÜN)',
-                'start_date' => '2023-09-01',
             ],
             [
                 'location' => 'İstanbul',
+                'start_date' => '2023-09-01',
                 'end_date' => '2027-06-01',
                 'sort_order' => 1,
                 'is_published' => true,
@@ -131,10 +131,10 @@ class PortfolioContentSeeder extends Seeder
             [
                 'type' => 'education',
                 'organization' => 'Eskişehir Fatih Fen Lisesi',
-                'start_date' => '2018-09-01',
             ],
             [
                 'location' => 'Eskişehir',
+                'start_date' => '2018-09-01',
                 'end_date' => '2022-06-01',
                 'sort_order' => 2,
                 'is_published' => true,
