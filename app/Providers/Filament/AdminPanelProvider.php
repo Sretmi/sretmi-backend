@@ -26,7 +26,7 @@ class AdminPanelProvider extends PanelProvider
         return $panel
             ->default()
             ->id('admin')
-            ->path('admin')
+            ->path(trim((string) config('app.admin_path', 'admin'), '/') ?: 'admin')
             ->brandName('SRETMI Admin')
             ->login()
             ->colors([
