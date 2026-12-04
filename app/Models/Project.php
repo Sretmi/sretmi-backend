@@ -21,6 +21,7 @@ class Project extends Model
         'content',
         'tech_stack',
         'cover_image',
+        'cover_image_tr',
         'live_url',
         'repo_url',
         'is_featured',

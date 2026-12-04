@@ -99,12 +99,16 @@ class PortfolioController extends Controller
      */
     private function serializeProjectCard(Project $project, string $locale): array
     {
+        $coverPath = $locale === 'tr' && filled($project->cover_image_tr)
+            ? $project->cover_image_tr
+            : $project->cover_image;
+
         return [
             'slug' => $project->slug,
             'title' => $project->getTranslation('title', $locale),
             'summary' => $project->getTranslation('summary', $locale),
             'tech_stack' => $project->tech_stack ?? [],
-            'cover_image_url' => $this->publicUrl($project->cover_image),
+            'cover_image_url' => $this->publicUrl($coverPath),
             'live_url' => $project->live_url,
             'repo_url' => $project->repo_url,
             'is_featured' => $project->is_featured,

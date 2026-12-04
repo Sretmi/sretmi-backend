@@ -78,11 +78,18 @@ class ProjectResource extends Resource
                             ->placeholder('Add technology (e.g. Laravel, React, AWS)')
                             ->columnSpanFull(),
                         FileUpload::make('cover_image')
+                            ->label('Cover Image (EN / Default)')
                             ->image()
                             ->disk('public')
                             ->directory('projects')
-                            ->maxSize(4096)
-                            ->columnSpanFull(),
+                            ->maxSize(4096),
+                        FileUpload::make('cover_image_tr')
+                            ->label('Cover Image (TR)')
+                            ->helperText('Optional. Falls back to EN cover if empty.')
+                            ->image()
+                            ->disk('public')
+                            ->directory('projects')
+                            ->maxSize(4096),
                         TextInput::make('live_url')
                             ->label('Live URL')
                             ->url()
