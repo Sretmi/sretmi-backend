@@ -154,6 +154,26 @@ class PortfolioContentSeeder extends Seeder
     {
         $projects = [
             [
+                'slug' => 'sretmi-portfolio-platform',
+                'title' => [
+                    'en' => 'SRETMI — Cloud-Native Portfolio & ATS Platform',
+                    'tr' => 'SRETMI — Bulut Tabanlı Portföy ve ATS Platformu',
+                ],
+                'summary' => [
+                    'en' => 'Production full-stack portfolio & admin platform running React/TypeScript on private AWS S3 + CloudFront and a zero-inbound FrankenPHP/Laravel API behind Cloudflare Tunnel with keyless GitHub OIDC CI/CD.',
+                    'tr' => 'Private AWS S3 + CloudFront üzerinde React/TypeScript arayüzü, tüm gelen portları kapalı AWS EC2 üzerinde Cloudflare Tunnel arkasında FrankenPHP/Laravel API ve anahtarsız GitHub OIDC CI/CD ile çalışan canlı platform.',
+                ],
+                'content' => [
+                    'en' => "## Overview\n\nThis very platform (`sretmi.com`) is designed and operated end-to-end as a production-grade, zero-trust cloud architecture split into two independent public repositories:\n\n- **Frontend Repository:** [Sretmi/sretmi-frontend](https://github.com/Sretmi/sretmi-frontend) — React 19, TypeScript, Vite, Tailwind CSS v4 (bilingual EN/TR, light/dark themes, Cloudflare Turnstile).\n- **Backend Repository:** [Sretmi/sretmi-backend](https://github.com/Sretmi/sretmi-backend) — PHP 8.5, FrankenPHP, Laravel 13, Filament v5 Admin Panel, SQLite.\n\n## Cloud & Security Architecture\n\n- **Zero-Inbound EC2 Backend:** Runs containerized FrankenPHP + `cloudflared` on AWS EC2 ARM64 (`t4g.small`) with **0 inbound security group rules** and no SSH keys; managed strictly via AWS Systems Manager (SSM).\n- **Private Edge Frontend:** Built assets are synced to a private AWS S3 bucket behind CloudFront Origin Access Control (OAC) with ACM TLS.\n- **Defense in Depth:** Fail-closed Cloudflare Turnstile bot protection on contact submissions, Discord webhook alerts, privacy-first hashed analytics, and environment-configured admin routing.\n- **Automated Backups & Keyless CI/CD:** Daily `systemd` SQLite `.backup` + integrity check uploads to S3 with 30-day lifecycle, and SHA-pinned GitHub Actions workflows authenticating to AWS via OIDC with health-checked automatic rollback.\n- **Admin CV & Gemini ATS Studio:** Built-in Filament tool for managing the public PDF CV and generating job-tailored ATS reports & PDFs via Gemini API.",
+                    'tr' => "## Genel Bakış\n\nŞu an incelediğiniz bu platform (`sretmi.com`), iki bağımsız açık kaynak repoya ayrılmış uçtan uca bir bulut mimarisi olarak tasarlanıp canlıya alınmıştır:\n\n- **Frontend Reposu:** [Sretmi/sretmi-frontend](https://github.com/Sretmi/sretmi-frontend) — React 19, TypeScript, Vite, Tailwind CSS v4 (EN/TR dil desteği, açık/koyu tema, Cloudflare Turnstile).\n- **Backend Reposu:** [Sretmi/sretmi-backend](https://github.com/Sretmi/sretmi-backend) — PHP 8.5, FrankenPHP, Laravel 13, Filament v5 Yönetim Paneli, SQLite.\n\n## Bulut ve Güvenlik Mimarisi\n\n- **Gelen Portsuz (Zero-Inbound) EC2 Backend:** AWS EC2 ARM64 (`t4g.small`) üzerinde Docker ile FrankenPHP + `cloudflared` çalışır; Security Group'ta **0 inbound kural** vardır, SSH anahtarı kullanılmaz ve yönetim yalnızca AWS SSM üzerinden yapılır.\n- **Özel (Private) S3 + CloudFront Frontend:** Statik derleme çıktıları herkese kapalı S3 kovasında tutulur ve CloudFront OAC + ACM TLS üzerinden sunulur.\n- **Çok Katmanlı Koruma:** İletişim formunda fail-closed Cloudflare Turnstile bot koruması, Discord webhook bildirimleri, gizlilik odaklı özetlenmiş analitik ve `.env` tabanlı özel admin yolu.\n- **Otomatik Yedekleme ve Anahtarsız CI/CD:** Günlük `systemd` zamanlayıcısı ile SQLite `.backup` + bütünlük kontrolü sonrası 30 günlük yaşam döngülü S3 yedeklemesi; statik AWS anahtarı olmadan GitHub Actions OIDC deploy ve sağlık kontrollü otomatik geri alma (rollback).\n- **Admin CV & Gemini ATS Stüdyosu:** Canlı PDF CV yönetimi ve Gemini API ile ilana özel ATS uyumluluk analizi / özel PDF üretimi.",
+                ],
+                'tech_stack' => ['Laravel', 'React', 'TypeScript', 'AWS', 'Cloudflare', 'Docker', 'GitHub OIDC'],
+                'live_url' => 'https://sretmi.com',
+                'repo_url' => 'https://github.com/Sretmi/sretmi-backend',
+                'is_featured' => true,
+                'sort_order' => 1,
+            ],
+            [
                 'slug' => 'parallel-image-processing-pipeline',
                 'title' => [
                     'en' => 'Parallel Image Processing Pipeline',
@@ -169,25 +189,6 @@ class PortfolioContentSeeder extends Seeder
                 ],
                 'tech_stack' => ['C++', 'OpenCV', 'OpenMP', 'Multithreading', 'Cache Optimization'],
                 'repo_url' => 'https://github.com/Sretmi/parallel_image_processing_pipeline',
-                'is_featured' => true,
-                'sort_order' => 1,
-            ],
-            [
-                'slug' => 'web-tabanli-ogrenci-yonetim-sistemi-lms',
-                'title' => [
-                    'en' => 'Web-Based Student & Library Management System (LMS)',
-                    'tr' => 'Web Tabanlı Öğrenci ve Kütüphane Yönetim Sistemi (LMS)',
-                ],
-                'summary' => [
-                    'en' => 'Object-oriented Library and Student Learning Management System backed by a normalized relational MySQL database architecture.',
-                    'tr' => 'OOP prensipleri ve normalize edilmiş ilişkisel MySQL veritabanı mimarisiyle geliştirilen web tabanlı kütüphane ve öğrenim yönetim uygulaması.',
-                ],
-                'content' => [
-                    'en' => "## Overview\n\nA web-based Learning and Library Management System (LMS) designed around clean Object-Oriented Programming (OOP) principles and a normalized MySQL schema.\n\n## Key Engineering Highlights\n\n- Structured domain entities, enrollment/borrowing workflows, and user management using modular OOP design.\n- Modeled normalized relational MySQL tables with foreign key constraints and indexed queries to preserve data integrity.",
-                    'tr' => "## Genel Bakış\n\nNesne Yönelimli Programlama (OOP) prensipleri ve normalize edilmiş ilişkisel MySQL veritabanı mimarisi üzerine inşa edilen web tabanlı öğrenci ve kütüphane yönetim sistemi.\n\n## Mühendislik Detayları\n\n- Öğrenci, ders/kütüphane varlıkları ve kullanıcı akışları modüler OOP yapısıyla tasarlandı.\n- Veri bütünlüğünü korumak için yabancı anahtar kısıtları ve normalize edilmiş ilişkisel MySQL tabloları kurgulandı.",
-                ],
-                'tech_stack' => ['Python', 'MySQL', 'OOP', 'Relational DB', 'Web'],
-                'repo_url' => 'https://github.com/Sretmi/web_tabanli_ogrenci_yonetim_sistemi-LMS',
                 'is_featured' => true,
                 'sort_order' => 2,
             ],
@@ -211,6 +212,25 @@ class PortfolioContentSeeder extends Seeder
                 'sort_order' => 3,
             ],
             [
+                'slug' => 'web-tabanli-ogrenci-yonetim-sistemi-lms',
+                'title' => [
+                    'en' => 'Web-Based Student & Library Management System (LMS)',
+                    'tr' => 'Web Tabanlı Öğrenci ve Kütüphane Yönetim Sistemi (LMS)',
+                ],
+                'summary' => [
+                    'en' => 'Object-oriented Library and Student Learning Management System backed by a normalized relational MySQL database architecture.',
+                    'tr' => 'OOP prensipleri ve normalize edilmiş ilişkisel MySQL veritabanı mimarisiyle geliştirilen web tabanlı kütüphane ve öğrenim yönetim uygulaması.',
+                ],
+                'content' => [
+                    'en' => "## Overview\n\nA web-based Learning and Library Management System (LMS) designed around clean Object-Oriented Programming (OOP) principles and a normalized MySQL schema.\n\n## Key Engineering Highlights\n\n- Structured domain entities, enrollment/borrowing workflows, and user management using modular OOP design.\n- Modeled normalized relational MySQL tables with foreign key constraints and indexed queries to preserve data integrity.",
+                    'tr' => "## Genel Bakış\n\nNesne Yönelimli Programlama (OOP) prensipleri ve normalize edilmiş ilişkisel MySQL veritabanı mimarisi üzerine inşa edilen web tabanlı öğrenci ve kütüphane yönetim sistemi.\n\n## Mühendislik Detayları\n\n- Öğrenci, ders/kütüphane varlıkları ve kullanıcı akışları modüler OOP yapısıyla tasarlandı.\n- Veri bütünlüğünü korumak için yabancı anahtar kısıtları ve normalize edilmiş ilişkisel MySQL tabloları kurgulandı.",
+                ],
+                'tech_stack' => ['Python', 'MySQL', 'OOP', 'Relational DB', 'Web'],
+                'repo_url' => 'https://github.com/Sretmi/web_tabanli_ogrenci_yonetim_sistemi-LMS',
+                'is_featured' => false,
+                'sort_order' => 4,
+            ],
+            [
                 'slug' => 'openmp-matrix-vector-multiplication',
                 'title' => [
                     'en' => 'OpenMP Matrix-Vector Multiplication',
@@ -227,7 +247,7 @@ class PortfolioContentSeeder extends Seeder
                 'tech_stack' => ['C', 'C++', 'OpenMP', 'Shared Memory', 'HPC'],
                 'repo_url' => 'https://github.com/Sretmi/openMP_matrix_vector_multiplication',
                 'is_featured' => false,
-                'sort_order' => 4,
+                'sort_order' => 5,
             ],
             [
                 'slug' => 'pthreads-barrier-synchronization-analysis',
@@ -246,7 +266,7 @@ class PortfolioContentSeeder extends Seeder
                 'tech_stack' => ['C', 'Pthreads', 'POSIX Threads', 'Concurrency', 'Benchmarking'],
                 'repo_url' => 'https://github.com/Sretmi/pthreads_barrier_synchronization_analysis',
                 'is_featured' => false,
-                'sort_order' => 5,
+                'sort_order' => 6,
             ],
         ];
 
@@ -258,6 +278,7 @@ class PortfolioContentSeeder extends Seeder
                     'summary' => $item['summary'],
                     'content' => $item['content'],
                     'tech_stack' => $item['tech_stack'],
+                    'live_url' => $item['live_url'] ?? null,
                     'repo_url' => $item['repo_url'],
                     'is_featured' => $item['is_featured'],
                     'sort_order' => $item['sort_order'],
