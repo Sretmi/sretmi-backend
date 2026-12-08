@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Models\Certificate;
 use App\Models\Experience;
 use App\Models\Project;
 use App\Settings\SiteSettings;
@@ -35,6 +36,21 @@ class PortfolioController extends Controller
             ->map(fn (Project $project): array => $this->serializeProjectCard($project, $locale))
             ->values();
 
+        $certificates = Certificate::published()
+            ->get()
+            ->map(fn (Certificate $cert): array => [
+                'id' => $cert->id,
+                'slug' => $cert->slug,
+                'title' => $cert->getTranslation('title', $locale),
+                'issuer' => $cert->issuer,
+                'issue_date' => $cert->issue_date?->format('Y-m-d'),
+                'credential_id' => $cert->credential_id,
+                'credential_url' => $cert->credential_url,
+                'image_url' => $this->publicUrl($cert->image_path),
+                'is_featured' => $cert->is_featured,
+            ])
+            ->values();
+
         return response()->json([
             'locale' => $locale,
             'site' => [
@@ -55,6 +71,7 @@ class PortfolioController extends Controller
             ],
             'experiences' => $experiences,
             'featured_projects' => $featuredProjects,
+            'certificates' => $certificates,
         ]);
     }
 

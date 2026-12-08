@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Certificate;
 use App\Models\Experience;
 use App\Models\Project;
 use App\Settings\SiteSettings;
@@ -14,6 +15,7 @@ class PortfolioContentSeeder extends Seeder
         $this->seedSiteSettings($settings);
         $this->seedExperiences();
         $this->seedProjects();
+        $this->seedCertificates();
     }
 
     private function seedSiteSettings(SiteSettings $settings): void
@@ -280,6 +282,158 @@ class PortfolioContentSeeder extends Seeder
                     'tech_stack' => $item['tech_stack'],
                     'live_url' => $item['live_url'] ?? null,
                     'repo_url' => $item['repo_url'],
+                    'is_featured' => $item['is_featured'],
+                    'sort_order' => $item['sort_order'],
+                    'is_published' => true,
+                ]
+            );
+        }
+    }
+
+    private function seedCertificates(): void
+    {
+        $certificates = [
+            [
+                'slug' => 'teol-english-proficiency-c2',
+                'title' => [
+                    'en' => 'English Proficiency Certificate — C2 Level',
+                    'tr' => 'İngilizce Yeterlilik ve Bitirme Belgesi — C2 Seviyesi',
+                ],
+                'issuer' => 'TEOL Language Schools (MEB Approved)',
+                'issue_date' => '2022-10-06',
+                'credential_id' => 'C2',
+                'credential_url' => null,
+                'is_featured' => true,
+                'sort_order' => 1,
+            ],
+            [
+                'slug' => 'ibm-ai-agents-bootcamp',
+                'title' => [
+                    'en' => 'IBM AI Agents Bootcamp',
+                    'tr' => 'IBM Yapay Zeka Ajanları (AI Agents) Bootcamp',
+                ],
+                'issuer' => 'IBM SkillsBuild',
+                'issue_date' => '2026-11-12',
+                'credential_id' => 'PLAN-8D18B12670FC',
+                'credential_url' => null,
+                'is_featured' => false,
+                'sort_order' => 2,
+            ],
+            [
+                'slug' => 'ibm-unleashing-the-power-of-ai-agents',
+                'title' => [
+                    'en' => 'Unleashing the Power of AI Agents',
+                    'tr' => 'Yapay Zeka Ajanlarının Gücü (Dijital Rozet)',
+                ],
+                'issuer' => 'IBM SkillsBuild',
+                'issue_date' => '2026-11-12',
+                'credential_id' => null,
+                'credential_url' => null,
+                'is_featured' => false,
+                'sort_order' => 3,
+            ],
+            [
+                'slug' => 'claude-code-in-action',
+                'title' => [
+                    'en' => 'Claude Code in Action',
+                    'tr' => 'Claude Code in Action',
+                ],
+                'issuer' => 'Anthropic — Claude Academy',
+                'issue_date' => '2026-11-09',
+                'credential_id' => 'b1742359ed6c',
+                'credential_url' => 'https://academy.claude.com/verify/b1742359ed6c2544388d3778811c6342',
+                'is_featured' => false,
+                'sort_order' => 4,
+            ],
+            [
+                'slug' => 'claude-ai-fluency-framework-and-foundations',
+                'title' => [
+                    'en' => 'AI Fluency: Framework and Foundations',
+                    'tr' => 'AI Fluency: Çerçeve ve Temeller',
+                ],
+                'issuer' => 'Anthropic — Claude Academy',
+                'issue_date' => '2026-11-09',
+                'credential_id' => '8fb56a1f4f0c',
+                'credential_url' => 'https://academy.claude.com/verify/8fb56a1f4f0c439df09e9706171e431d',
+                'is_featured' => false,
+                'sort_order' => 5,
+            ],
+            [
+                'slug' => 'claude-101',
+                'title' => [
+                    'en' => 'Claude 101',
+                    'tr' => 'Claude 101',
+                ],
+                'issuer' => 'Anthropic — Claude Academy',
+                'issue_date' => '2026-11-09',
+                'credential_id' => 'c35993634300',
+                'credential_url' => 'https://academy.claude.com/verify/c35993634300797669a5cd60d4d4fb84',
+                'is_featured' => false,
+                'sort_order' => 6,
+            ],
+            [
+                'slug' => 'aws-foundations-cloud-essentials',
+                'title' => [
+                    'en' => 'AWS Foundations: Getting Started with the AWS Cloud Essentials',
+                    'tr' => 'AWS Temelleri: AWS Bulut Esaslarına Giriş',
+                ],
+                'issuer' => 'AWS Training & Certification',
+                'issue_date' => '2026-11-09',
+                'credential_id' => null,
+                'credential_url' => null,
+                'is_featured' => false,
+                'sort_order' => 7,
+            ],
+            [
+                'slug' => 'aws-rds-for-sql-server-getting-started',
+                'title' => [
+                    'en' => 'Amazon RDS for SQL Server Getting Started',
+                    'tr' => 'Amazon RDS for SQL Server Başlangıç Eğitimi',
+                ],
+                'issuer' => 'AWS Training & Certification',
+                'issue_date' => '2026-11-09',
+                'credential_id' => null,
+                'credential_url' => null,
+                'is_featured' => false,
+                'sort_order' => 8,
+            ],
+            [
+                'slug' => 'aws-introduction-to-generative-ai',
+                'title' => [
+                    'en' => 'Introduction to Generative AI — Art of the Possible',
+                    'tr' => 'Üretken Yapay Zekaya Giriş — Art of the Possible',
+                ],
+                'issuer' => 'AWS Training & Certification',
+                'issue_date' => '2026-11-09',
+                'credential_id' => null,
+                'credential_url' => null,
+                'is_featured' => false,
+                'sort_order' => 9,
+            ],
+            [
+                'slug' => 'simplilearn-artificial-intelligence-beginners-guide',
+                'title' => [
+                    'en' => 'Artificial Intelligence Beginners Guide',
+                    'tr' => 'Yapay Zeka Başlangıç Rehberi (AI Beginners Guide)',
+                ],
+                'issuer' => 'Simplilearn SkillUp',
+                'issue_date' => '2026-11-08',
+                'credential_id' => '11008487',
+                'credential_url' => null,
+                'is_featured' => false,
+                'sort_order' => 10,
+            ],
+        ];
+
+        foreach ($certificates as $item) {
+            Certificate::updateOrCreate(
+                ['slug' => $item['slug']],
+                [
+                    'title' => $item['title'],
+                    'issuer' => $item['issuer'],
+                    'issue_date' => $item['issue_date'],
+                    'credential_id' => $item['credential_id'],
+                    'credential_url' => $item['credential_url'],
                     'is_featured' => $item['is_featured'],
                     'sort_order' => $item['sort_order'],
                     'is_published' => true,
